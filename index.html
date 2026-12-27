@@ -9,12 +9,16 @@
 <meta property="og:description" content="Nimbus Runner 001. Five exploded layers. One weapon. Scroll to assemble the shoe.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sneaker-layers.vercel.app">
-<meta property="og:image" content="https://sneaker-layers.vercel.app/assets/runner.webp">
+<meta property="og:image" content="https://sneaker-layers.vercel.app/assets/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="VELOC — Run Beyond Limits | Nimbus Runner 001">
 <meta name="twitter:description" content="Nimbus Runner 001. Five exploded layers. One weapon. Scroll to assemble the shoe.">
-<meta name="twitter:image" content="https://sneaker-layers.vercel.app/assets/runner.webp">
+<meta name="twitter:image" content="https://sneaker-layers.vercel.app/assets/og.jpg">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23ff4d00'/><path d='M18 22 L50 82 L82 22 L64 22 L50 52 L36 22Z' fill='white'/></svg>">
+<link rel="preload" as="image" href="assets/shoe.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,600;0,700;0,800;0,900;1,900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -25,6 +29,9 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
 section[id]{scroll-margin-top:96px}
 html,body{overflow-x:clip}
 body{font-family:"Space Grotesk",system-ui,sans-serif;background:var(--orange);color:var(--ink);-webkit-font-smoothing:antialiased}
@@ -37,12 +44,13 @@ h1,h2,h3,.display{font-family:"Archivo",sans-serif;line-height:.92;letter-spacin
 @media(max-width:640px){.wrap{width:calc(100% - 32px)}}
 
 /* cursor */
-.cursor,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:200;border-radius:50%;transform:translate(-50%,-50%)}
+.cursor,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:200;border-radius:50%;transform:translate(-50%,-50%);opacity:0;transition:opacity .2s}
 .cursor{width:8px;height:8px;background:#fff;mix-blend-mode:difference}
-.cursor-ring{width:38px;height:38px;border:1.5px solid #fff;mix-blend-mode:difference;transition:width .25s,height .25s,background .25s}
+.cursor-ring{width:38px;height:38px;border:1.5px solid #fff;mix-blend-mode:difference;transition:width .25s,height .25s,background .25s,opacity .2s}
 .cursor-ring.big{width:74px;height:74px;background:rgba(255,255,255,.14)}
-@media(hover:none){.cursor,.cursor-ring{display:none}}
-@media(hover:hover) and (pointer:fine){body,a,button,.card,.feat{cursor:none}input{cursor:text}}
+body.cursor-on .cursor,body.cursor-on .cursor-ring{opacity:1}
+@media(hover:none),(pointer:coarse){.cursor,.cursor-ring{display:none!important}}
+@media(hover:hover) and (pointer:fine){*{cursor:none!important}input,textarea{cursor:text!important}}
 
 /* progress */
 #progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--ink);z-index:150}
@@ -73,63 +81,58 @@ header.scrolled .nav{background:rgba(255,246,238,.88);box-shadow:0 18px 40px rgb
 .mobile-menu.open{display:flex}
 .mobile-menu a{font-family:"Archivo";font-weight:800;font-size:30px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.14)}
 
-/* hero */
-.hero{position:relative;min-height:100svh;padding:128px 0 0;overflow:hidden;background:
+/* hero — still shoe, annotated points */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:120px 0 64px;overflow:hidden;background:
   radial-gradient(900px 700px at 82% 30%,#ff7a26 0%,transparent 60%),
   radial-gradient(700px 500px at 8% 90%,#ff5c0d 0%,transparent 55%),
   linear-gradient(160deg,#ff5a08,#ff4d00 45%,#f24300)}
 .hero .ring{position:absolute;border:1px solid rgba(255,255,255,.28);border-radius:50%;pointer-events:none}
-.hero .ghost{position:absolute;right:-2%;top:16%;font-family:"Archivo";font-weight:900;font-size:clamp(180px,26vw,420px);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.22);line-height:1;pointer-events:none;user-select:none}
-.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center;z-index:2}
+.hero-grid{position:relative;display:grid;grid-template-columns:.92fr 1.08fr;gap:24px;align-items:center;z-index:2;width:min(1440px,100% - 48px);margin-inline:auto}
 .eyebrow{display:flex;align-items:center;gap:14px;font-weight:700;letter-spacing:.22em;font-size:12px;text-transform:uppercase}
 .eyebrow::before{content:"";width:44px;height:1px;background:currentColor}
-.pill{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:7px 14px;border:1px solid rgba(20,16,13,.45);border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.14em}
-.pill i{width:7px;height:7px;border-radius:50%;background:var(--ink);animation:pulse 1.6s infinite}
-@keyframes pulse{50%{opacity:.25}}
-h1{font-size:clamp(64px,9.2vw,148px);font-weight:900;margin-top:18px;text-wrap:balance}
+h1{font-size:clamp(64px,8.4vw,136px);font-weight:900;margin-top:18px}
 h1 .w{color:#fff;display:block}
 h1 .l{display:block}
 h1 .word{display:inline-block;overflow:hidden;vertical-align:bottom}
 h1 .word span{display:inline-block}
-.hero-copy{margin-top:24px;font-size:clamp(16px,1.4vw,19px);line-height:1.55;max-width:46ch;font-weight:500}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:30px}
-.watch{display:inline-flex;align-items:center;gap:10px;font-weight:700;border-bottom:2px solid var(--ink);padding-bottom:3px}
-.watch .play{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;transition:.25s}
-.watch:hover .play{background:var(--ink);color:#fff;transform:scale(1.1)}
-.stats{display:flex;gap:0;margin-top:38px;border-top:1px solid var(--line);padding-top:20px;max-width:520px}
-.stats div{padding-right:26px;margin-right:26px;border-right:1px solid var(--line)}
-.stats div:last-child{border:0}
-.stats b{font-family:"Archivo";font-size:30px;font-weight:900;display:block}
-.stats small{letter-spacing:.16em;font-size:10px;font-weight:700;text-transform:uppercase;opacity:.75}
-.buy-row{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end;margin-top:28px;padding-bottom:44px}
-.buy-row label{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;display:block;margin-bottom:10px}
-.dots{display:flex;gap:10px}
-.dot{width:34px;height:34px;border-radius:50%;border:2px solid transparent;outline:1px solid rgba(20,16,13,.4);outline-offset:3px;transition:transform .2s}
-.dot:hover{transform:scale(1.15)} .dot.active{outline-color:var(--ink);transform:scale(1.1)}
-.sizes{display:flex;gap:6px;flex-wrap:wrap}
-.size{min-width:38px;height:38px;padding:0 8px;border-radius:999px;font-weight:700;transition:.2s}
-.size:hover{background:rgba(255,255,255,.35)} .size.active{background:var(--ink);color:#fff}
-.price{font-family:"Archivo";font-weight:900;font-size:22px}
-.price small{display:block;font-family:"Space Grotesk";font-size:11px;letter-spacing:.16em;font-weight:700}
+.hero-copy{margin-top:22px;font-size:clamp(16px,1.4vw,19px);line-height:1.55;max-width:42ch;font-weight:500}
+.hero-ctas{display:flex;flex-wrap:nowrap;gap:20px;align-items:center;margin-top:30px;white-space:nowrap}
+.hero-price{font-family:"Archivo";font-weight:900;font-size:24px;white-space:nowrap}
+.hero-price small{display:block;font-family:"Space Grotesk";font-size:11px;letter-spacing:.16em;font-weight:700;text-transform:uppercase}
 
-/* exploded stack */
-.stack-zone{position:relative}
-.stack{position:relative;width:min(600px,100%);margin-inline:auto;transform:rotate(-9deg)}
+/* still shoe + points */
+.shoe-zone{position:relative;padding:66px 6px}
+.shoe-img{position:relative}
+.shoe-zone img{width:100%;height:auto;filter:drop-shadow(0 34px 30px rgba(120,30,0,.38))}
+.pt{position:absolute;width:0;height:0;z-index:3}
+.pt-dot{position:absolute;left:0;top:0;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--ink);transform:translate(-50%,-50%);animation:ptIn .45s var(--ease) backwards;animation-delay:var(--d)}
+.pt-dot::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:1.5px solid rgba(255,255,255,.9);animation:ptPulse 2.4s ease-out infinite;animation-delay:calc(var(--d) + .5s)}
+.pt-line{position:absolute;left:-.75px;width:1.5px;height:46px;background:rgba(255,255,255,.9);animation:ptLine .5s var(--ease) backwards;animation-delay:calc(var(--d) + .25s)}
+.pt.up .pt-line{bottom:8px;transform-origin:bottom}
+.pt.down .pt-line{top:8px;transform-origin:top}
+.pt-label{position:absolute;left:0;transform:translateX(-50%);white-space:nowrap;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:#fff;padding:7px 13px;border-radius:999px;animation:ptLabel .5s var(--ease) backwards;animation-delay:calc(var(--d) + .55s)}
+.pt.up .pt-label{bottom:62px}
+.pt.down .pt-label{top:62px}
+@keyframes ptIn{from{opacity:0;transform:translate(-50%,-50%) scale(0)}}
+@keyframes ptPulse{0%{transform:scale(.45);opacity:0}35%{opacity:.9}100%{transform:scale(1.25);opacity:0}}
+@keyframes ptLine{from{transform:scaleY(0)}}
+@keyframes ptLabel{from{opacity:0;translate:0 8px}}
+.pt.down .pt-label{animation-name:ptLabelDown}
+@keyframes ptLabelDown{from{opacity:0;translate:0 -8px}}
+
+/* exploded stack (assemble + cards) */
+.stack{position:relative;width:min(600px,100%);margin-inline:auto}
 .layer{position:absolute;left:0;width:100%;will-change:transform,top}
 .layer img{width:100%;height:auto;filter:drop-shadow(0 26px 26px rgba(120,30,0,.35))}
-.tag{position:absolute;right:-8px;transform:translateX(100%);width:150px;font-size:12px;line-height:1.45}
-.tag b{font-family:"Archivo";font-size:20px;color:#fff;display:block}
-.tag strong{display:block;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
-.tag::before{content:"";position:absolute;left:-58px;top:14px;width:50px;height:1px;background:rgba(255,255,255,.75)}
-.tag::after{content:"";position:absolute;left:-62px;top:11px;width:7px;height:7px;border-radius:50%;background:#fff}
-@media(max-width:1240px){.tag{display:none}}
-.scroll-hint{position:absolute;left:24px;bottom:110px;writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.3em;font-size:11px;font-weight:700;z-index:3}
-@media(max-width:1100px){.scroll-hint{display:none}}
 @media(max-width:960px){
-  .hero{padding-top:112px}
-  .hero-grid{grid-template-columns:1fr}
-  .stack{width:min(520px,92vw);margin-top:8px}
-  .hero .ghost{top:44%}
+  .hero{padding:104px 0 44px;align-items:flex-start}
+  .hero-grid{display:flex;flex-direction:column;gap:0;width:calc(100% - 32px)}
+  .hero-grid>div:first-child{display:contents}
+  .eyebrow{order:1;align-self:flex-start}
+  h1{order:2;align-self:flex-start}
+  .shoe-zone{order:3;width:100%;padding:58px 2px}
+  .hero-copy{order:4}
+  .hero-ctas{order:5}
 }
 
 /* marquee */
@@ -218,6 +221,17 @@ h1 .word span{display:inline-block}
 .quote:nth-child(2) .avatar{background:var(--ink)} .quote:nth-child(3) .avatar{background:#8fbf00}
 .person b{display:block}.person small{opacity:.65;font-weight:600}
 
+/* support */
+.support{background:var(--cream);padding:100px 0}
+.support-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:48px}
+@media(max-width:960px){.support-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.support-grid{grid-template-columns:1fr}}
+.sup{background:#fff;border:1px solid rgba(20,16,13,.1);border-radius:24px;padding:28px;transition:transform .4s var(--ease),box-shadow .4s}
+.sup:hover{transform:translateY(-6px);box-shadow:0 24px 46px rgba(90,30,0,.14)}
+.sup .ic{width:48px;height:48px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:20px;margin-bottom:18px}
+.sup h3{font-size:21px;font-weight:800;margin-bottom:9px}
+.sup p{line-height:1.55;opacity:.78;font-weight:500;font-size:15px}
+
 /* CTA + footer */
 .cta{background:var(--orange);padding:120px 0 90px;text-align:center;position:relative;overflow:hidden}
 .cta h2{font-size:clamp(52px,9vw,132px);font-weight:900}
@@ -251,22 +265,20 @@ footer li a:hover{opacity:1;color:var(--orange2)}
   .nav .btn{padding:9px 13px;font-size:13px;gap:7px;white-space:nowrap}
   .nav .btn .arr{width:20px;height:20px;font-size:12px}
   .cart,.burger{width:36px;height:36px;flex:none}
-  .hero{padding-top:88px;min-height:auto}
-  .hero-grid{display:flex;flex-direction:column;gap:0}
-  .hero-grid>div:first-child{display:contents}
-  .eyebrow{order:1;font-size:10px}
-  .pill{order:2;align-self:flex-start;margin-top:10px;font-size:10px;padding:6px 11px}
-  h1{order:3;font-size:47px;margin-top:10px}
-  .hero-copy{order:4;margin-top:12px;font-size:14.5px;line-height:1.45}
-  .hero-ctas{order:5;margin-top:16px;gap:12px}
-  .hero-ctas .btn{padding:12px 18px;font-size:14px}
-  .stack-zone{order:6}
-  .stack{width:min(318px,84vw);margin-top:20px}
-  .stats{order:7;margin-top:16px;padding-top:14px}
-  .stats b{font-size:24px}
-  .buy-row{order:8;margin-top:20px;padding-bottom:36px;gap:20px}
+  .hero{padding:84px 0 36px}
+  .eyebrow{font-size:10px}
+  h1{font-size:42px;margin-top:10px}
+  .shoe-zone{padding:52px 0}
+  .pt-line{height:34px}
+  .pt.up .pt-label{bottom:50px}
+  .pt.down .pt-label{top:50px}
+  .pt-label{font-size:10.5px;padding:6px 10px;letter-spacing:.05em}
+  .hero-copy{margin-top:4px;font-size:14.5px;line-height:1.45}
+  .hero-ctas{margin-top:18px;gap:16px}
+  .hero-ctas .btn{padding:13px 20px;font-size:15px}
+  .hero-price{font-size:20px}
 }
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.pt-dot,.pt-line,.pt-label,.pt-dot::after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -278,7 +290,7 @@ footer li a:hover{opacity:1;color:var(--orange2)}
       <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 14 L50 92 L92 14 L68 14 L50 50 L32 14Z" fill="currentColor"/></svg>VELOC<sup>®</sup>
     </a>
     <div class="links">
-      <a href="#assemble">Shoes</a><a href="#collection">Collections</a><a href="#tech">Technology</a><a href="#stories">Stories</a><a href="#join">About</a>
+      <a href="#assemble">Shoes</a><a href="#collection">Collections</a><a href="#tech">Technology</a><a href="#stories">Stories</a><a href="#join">Join</a>
     </div>
     <div class="nav-cta">
       <button class="cart" id="cartBtn" aria-label="Cart">🛍<b id="cartCount">0</b></button>
@@ -288,56 +300,36 @@ footer li a:hover{opacity:1;color:var(--orange2)}
   </nav></div>
 </header>
 <div class="mobile-menu" id="mobileMenu">
-  <a href="#assemble">Shoes</a><a href="#collection">Collections</a><a href="#tech">Technology</a><a href="#stories">Stories</a><a href="#join">About</a>
+  <a href="#assemble">Shoes</a><a href="#collection">Collections</a><a href="#tech">Technology</a><a href="#stories">Stories</a><a href="#join">Join</a>
 </div>
 
 <main id="top">
 <!-- HERO -->
 <section class="hero">
-  <div class="ghost" aria-hidden="true">V</div>
-  <div class="ring" style="width:560px;height:560px;right:6%;top:8%"></div>
-  <div class="ring" style="width:820px;height:820px;right:-6%;top:-14%"></div>
-  <div class="scroll-hint">SCROLL TO EXPLORE — 001 / 005</div>
-  <div class="wrap hero-grid">
+  <div class="ring" style="width:640px;height:640px;right:2%;top:6%"></div>
+  <div class="hero-grid">
     <div>
       <p class="eyebrow hero-in">New Drop — Nimbus Runner 001</p>
-      <span class="pill hero-in"><i></i> SS25 / RUNNING DIVISION</span>
       <h1 aria-label="Run Beyond Limits">
         <span class="l"><span class="word"><span>Run</span></span></span>
         <span class="w"><span class="word"><span>Beyond</span></span></span>
         <span class="l"><span class="word"><span>Limits</span></span></span>
       </h1>
-      <p class="hero-copy hero-in">Engineered for motion. Built for the relentless. The Nimbus Runner redefines speed with featherlight knit and nitrogen-infused foam — five layers, zero compromise.</p>
+      <p class="hero-copy hero-in">Featherlight knit, nitrogen cushion, carbon heart. Five layers, zero compromise.</p>
       <div class="hero-ctas hero-in">
-        <a class="btn magnetic" href="#assemble">Explore the Shoe <span class="arr">→</span></a>
-        <a class="watch" href="#tech">Watch Film <span class="play">▶</span></a>
-      </div>
-      <div class="stats hero-in">
-        <div><b><span data-count="214">0</span>g</b><small>Weight</small></div>
-        <div><b><span data-count="8">0</span>mm</b><small>Drop</small></div>
-        <div><b><span data-count="87">0</span>%</b><small>Energy Return</small></div>
-      </div>
-      <div class="buy-row hero-in">
-        <div>
-          <label id="colorLabel">Colourway — 01 Ember</label>
-          <div class="dots" role="group" aria-label="Colourway">
-            <button class="dot active" data-name="01 Ember" data-filter="none" style="background:#ff4d00" aria-label="Ember"></button>
-            <button class="dot" data-name="02 Blackout" data-filter="invert(.92) hue-rotate(180deg)" style="background:#171310" aria-label="Blackout"></button>
-            <button class="dot" data-name="03 Volt" data-filter="hue-rotate(52deg) saturate(1.6)" style="background:#c6f52e" aria-label="Volt"></button>
-          </div>
-        </div>
-        <div>
-          <label>US Size</label>
-          <div class="sizes" role="group" aria-label="Size">
-            <button class="size">7</button><button class="size">8</button><button class="size active">9</button><button class="size">10</button><button class="size">11</button><button class="size">12</button>
-          </div>
-        </div>
-        <div class="price"><small>Nimbus Runner 001</small>$180 USD</div>
+        <a class="btn magnetic" href="#collection">Shop Now <span class="arr">↗</span></a>
+        <div class="hero-price"><small>Nimbus Runner 001</small>$180 USD</div>
       </div>
     </div>
 
-    <div class="stack-zone" id="heroZone">
-      <div class="stack" id="heroStack" aria-label="Exploded view of the Nimbus Runner: laces, knit upper, carbon plate, foam midsole and grip outsole"></div>
+    <div class="shoe-zone">
+      <div class="shoe-img">
+      <img src="assets/shoe.webp" width="760" height="386" fetchpriority="high" alt="Nimbus Runner 001 sneaker, side view">
+      <div class="pt up"   style="left:20%;top:42%;--d:.55s"><span class="pt-dot"></span><span class="pt-line"></span><span class="pt-label">AeroKnit Upper</span></div>
+      <div class="pt up"   style="left:56%;top:26%;--d:.95s"><span class="pt-dot"></span><span class="pt-line"></span><span class="pt-label">Speed Laces</span></div>
+      <div class="pt down" style="left:36%;top:71%;--d:1.35s"><span class="pt-dot"></span><span class="pt-line"></span><span class="pt-label">Nitrogen Cushion</span></div>
+      <div class="pt down" style="left:74%;top:84%;--d:1.75s"><span class="pt-dot"></span><span class="pt-line"></span><span class="pt-label">Grip Sole</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -427,6 +419,22 @@ footer li a:hover{opacity:1;color:var(--orange2)}
   </div>
 </section>
 
+<!-- SUPPORT -->
+<section class="support" id="support">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="kicker">Support</p><h2>Run it hard.<br><em>We have you.</em></h2></div>
+      <p>Every pair of Nimbus Runner 001 comes with a real size range, a 60-day trial and a returns window that matches it.</p>
+    </div>
+    <div class="support-grid">
+      <article class="sup reveal" id="size-guide"><span class="ic">📏</span><h3>Size Guide</h3><p>Nimbus Runner 001 runs US 7 to US 12 in whole sizes. Between sizes? Go half a step up for long runs, when feet swell.</p></article>
+      <article class="sup reveal" id="trial"><span class="ic">🏃</span><h3>60-Day Trial</h3><p>Take them on real roads for 60 days. Tempo days, long runs, race day. If the layers do not convince you, send them back.</p></article>
+      <article class="sup reveal" id="shipping"><span class="ic">📦</span><h3>Shipping</h3><p>Orders ship in the VELOC race box with the layer guide inside. Shipping options and timing are shown at checkout before you pay.</p></article>
+      <article class="sup reveal" id="returns"><span class="ic">↩</span><h3>Returns</h3><p>Returns are open for the full 60-day trial, worn or not. Start a return from your order email and we will take it from there.</p></article>
+    </div>
+  </div>
+</section>
+
 <!-- CTA -->
 <section class="cta" id="join">
   <div class="wrap">
@@ -449,9 +457,9 @@ footer li a:hover{opacity:1;color:var(--orange2)}
         <a class="logo" href="#top"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 14 L50 92 L92 14 L68 14 L50 50 L32 14Z" fill="#ff4d00"/></svg>VELOC<sup>®</sup></a>
         <p style="margin-top:18px;opacity:.75;line-height:1.6;max-width:32ch">Est. 2025 — built to move. Designed in the lab, proven on the road.</p>
       </div>
-      <div><h4>Shop</h4><ul><li><a href="#collection">Nimbus Runner 001</a></li><li><a href="#collection">Colourways</a></li><li><a href="#assemble">Exploded View</a></li><li><a href="#join">Gift Cards</a></li></ul></div>
-      <div><h4>Company</h4><ul><li><a href="#tech">Technology</a></li><li><a href="#stories">Stories</a></li><li><a href="#join">About</a></li><li><a href="#join">Careers</a></li></ul></div>
-      <div><h4>Support</h4><ul><li><a href="#join">Size Guide</a></li><li><a href="#join">60-Day Trial</a></li><li><a href="#join">Shipping</a></li><li><a href="#join">Returns</a></li></ul></div>
+      <div><h4>Shop</h4><ul><li><a href="#collection">Nimbus Runner 001</a></li><li><a href="#collection">Colourways</a></li><li><a href="#assemble">Exploded View</a></li><li><a href="#join">Join the Drop List</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#tech">Technology</a></li><li><a href="#stories">Stories</a></li><li><a href="#support">Support</a></li><li><a href="#join">Join the Drop List</a></li></ul></div>
+      <div><h4>Support</h4><ul><li><a href="#size-guide">Size Guide</a></li><li><a href="#trial">60-Day Trial</a></li><li><a href="#shipping">Shipping</a></li><li><a href="#returns">Returns</a></li></ul></div>
     </div>
     <div class="foot-big" aria-hidden="true">VELOC</div>
     <div class="next-project"><small>Continue the portfolio</small><a href="https://suit-tailored.vercel.app">Next Project: Suit Tailored <span aria-hidden="true">↗</span></a></div>
@@ -459,8 +467,9 @@ footer li a:hover{opacity:1;color:var(--orange2)}
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
 <script>
 const LAYERS=[
  {id:'laces',   src:'assets/laces.webp',   h:303, tag:'02', name:'Speed Laces',            sub:'FeatherFlex™ Lock System'},
@@ -469,17 +478,17 @@ const LAYERS=[
  {id:'midsole', src:'assets/midsole.webp', h:194, tag:'04', name:'Nitrogen Foam™ Midsole', sub:'Soft. Responsive. 87% Return'},
  {id:'outsole', src:'assets/outsole.webp', h:184, tag:'05', name:'Grip Outsole',           sub:'Continental Rubber / All-Surface Traction'},
 ];
-const W=1080;
-function buildStack(el,{tags=false}={}){
+const STACK_W=1080; /* not W: vendor/lenis.min.js declares a global function W */
+function buildStack(el,{tags=false,eager=false}={}){
   el.innerHTML=LAYERS.map((l,i)=>`<div class="layer" data-layer="${l.id}" style="z-index:${i+1}">
-    <img src="${l.src}" alt="${l.name}" ${i>1?'loading="lazy"':''}>
+    <img src="${l.src}" alt="${l.name}" width="1080" height="${l.h}" decoding="async" ${eager&&i<2?'fetchpriority="high"':'loading="lazy" fetchpriority="low"'}>
     ${tags?`<div class="tag"><b>${l.tag}</b><strong>${l.name}</strong>${l.sub}</div>`:''}
   </div>`).join('');
   return [...el.querySelectorAll('.layer')];
 }
 /* layout: t=0 exploded, t=1 assembled. tops in 1080-unit space */
 function layout(el,layers,t,gap){
-  const unit=el.clientWidth/W; if(!unit) return;
+  const unit=el.clientWidth/STACK_W; if(!unit) return;
   const exploded=[]; let y=0;
   LAYERS.forEach(l=>{exploded.push(y); y+=l.h+gap;});
   const explodedH=y-gap;
@@ -502,14 +511,11 @@ function layout(el,layers,t,gap){
   return total*unit;
 }
 
-const heroStack=document.getElementById('heroStack');
-const heroLayers=buildStack(heroStack,{tags:true});
 const stageStack=document.getElementById('stageStack');
 const stageLayers=buildStack(stageStack);
 const minis=[...document.querySelectorAll('[data-mini]')].map(el=>({el,layers:buildStack(el)}));
 
 function layoutAll(){
-  layout(heroStack,heroLayers,0,6);
   layout(stageStack,stageLayers,state.t,64);
   minis.forEach(m=>layout(m.el,m.layers,1,64));
 }
@@ -533,18 +539,8 @@ const mm=document.getElementById('mobileMenu');
 document.getElementById('burger').onclick=()=>mm.classList.toggle('open');
 mm.querySelectorAll('a').forEach(a=>a.onclick=()=>mm.classList.remove('open'));
 
-/* colourway + size + cart */
+/* cart */
 let cart=0;const cartCount=document.getElementById('cartCount');
-document.querySelectorAll('.dot').forEach(d=>d.onclick=()=>{
-  document.querySelectorAll('.dot').forEach(x=>x.classList.remove('active'));d.classList.add('active');
-  document.getElementById('colorLabel').textContent='Colourway — '+d.dataset.name;
-  heroLayers.forEach(n=>n.querySelector('img').style.filter=d.dataset.filter==='none'
-    ?'drop-shadow(0 26px 26px rgba(120,30,0,.35))'
-    :d.dataset.filter+' drop-shadow(0 26px 26px rgba(120,30,0,.35))');
-});
-document.querySelectorAll('.size').forEach(s=>s.onclick=()=>{
-  document.querySelectorAll('.size').forEach(x=>x.classList.remove('active'));s.classList.add('active');
-});
 document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{
   cart++;cartCount.textContent=cart;
   const old=b.textContent;b.textContent='Added ✓';b.classList.add('added');
@@ -560,10 +556,18 @@ document.getElementById('signup').onsubmit=e=>{
   e.target.reset();
 };
 
-/* cursor + magnetic */
+/* cursor + magnetic — mouse only, never on touch */
+const finePointer=matchMedia('(hover:hover) and (pointer:fine)').matches;
+if(finePointer){
 const cur=document.querySelector('.cursor'),ring=document.querySelector('.cursor-ring');
-let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
-addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my,overText=false;
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';
+  document.body.classList.toggle('cursor-on',!overText);});
+document.addEventListener('mouseleave',()=>document.body.classList.remove('cursor-on'));
+document.querySelectorAll('input,textarea').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{overText=true;document.body.classList.remove('cursor-on');});
+  el.addEventListener('mouseleave',()=>{overText=false;});
+});
 (function loop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);})();
 document.querySelectorAll('a,button,.card,.feat').forEach(el=>{
   el.addEventListener('mouseenter',()=>ring.classList.add('big'));
@@ -574,25 +578,31 @@ document.querySelectorAll('.magnetic').forEach(el=>{
     el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`;});
   el.addEventListener('mouseleave',()=>el.style.transform='');
 });
-/* hero parallax tilt */
-const zone=document.getElementById('heroZone');
-zone.addEventListener('mousemove',e=>{
-  const r=zone.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-  heroLayers.forEach((n,i)=>{n.querySelector('img').style.translate=`${x*(6+i*5)}px ${y*(4+i*4)}px`;});
-});
-zone.addEventListener('mouseleave',()=>heroLayers.forEach(n=>n.querySelector('img').style.translate=''));
+}
 
-/* GSAP */
+/* GSAP + Lenis (pin scrub) */
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lenis=null;
 if(window.gsap){
   gsap.registerPlugin(ScrollTrigger);
+  if(window.Lenis&&!reducedMotion){
+    lenis=new Lenis({duration:1.15,smoothWheel:true});
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(time=>lenis.raf(time*1000));
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',e=>{
+        const id=a.getAttribute('href');
+        if(id.length<2)return;
+        const target=document.querySelector(id);
+        if(!target)return;
+        e.preventDefault();
+        lenis.scrollTo(target,{offset:id==='#top'?0:-84,duration:1.2});
+      });
+    });
+  }
   gsap.from('h1 .word span',{yPercent:115,duration:1.05,stagger:.13,ease:'power4.out',delay:.15});
   gsap.from('.hero-in',{y:34,opacity:0,duration:.9,stagger:.09,ease:'power3.out',delay:.45});
-  gsap.from(heroLayers,{x:120,opacity:0,duration:1.1,stagger:.12,ease:'power3.out',delay:.35,clearProps:'x,opacity',
-    onComplete:()=>heroLayers.forEach((n,i)=>gsap.to(n.querySelector('img'),{y:'+='+(7+i*2),duration:1.8+i*.25,yoyo:true,repeat:-1,ease:'sine.inOut'}))});
-  document.querySelectorAll('[data-count]').forEach(el=>{
-    const end=+el.dataset.count,obj={v:0};
-    gsap.to(obj,{v:end,duration:1.6,delay:.7,ease:'power2.out',onUpdate:()=>el.textContent=Math.round(obj.v)});
-  });
   const labels=['01 — Speed Laces','02 — AeroKnit™ Upper','03 — Carbon Plate','04 — Nitrogen Foam™','05 — Grip Outsole','✓ Assembled. Run.'];
   const bar=document.getElementById('assembleBar'),pct=document.getElementById('assemblePct'),
         lab=document.getElementById('assembleLabel'),shadow=document.getElementById('stageShadow');
@@ -612,7 +622,6 @@ if(window.gsap){
       scrollTrigger:{trigger:el,start:'top 86%'}});
   });
   gsap.to('.tech-img img',{yPercent:8,ease:'none',scrollTrigger:{trigger:'.tech',start:'top bottom',end:'bottom top',scrub:true}});
-  gsap.to('.hero .ghost',{xPercent:-14,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
 }else{
   document.querySelectorAll('.reveal').forEach(el=>{el.style.opacity=1;el.style.transform='none';});
   state.t=1;layoutAll();
