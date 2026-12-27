@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VELOC — Run Beyond Limits | Nimbus Runner 001</title>
 <meta name="description" content="Nimbus Runner 001. Five exploded layers. One weapon. Scroll to assemble the shoe.">
+<meta property="og:title" content="VELOC — Run Beyond Limits | Nimbus Runner 001">
+<meta property="og:description" content="Nimbus Runner 001. Five exploded layers. One weapon. Scroll to assemble the shoe.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sneaker-layers.vercel.app">
+<meta property="og:image" content="https://sneaker-layers.vercel.app/assets/runner.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VELOC — Run Beyond Limits | Nimbus Runner 001">
+<meta name="twitter:description" content="Nimbus Runner 001. Five exploded layers. One weapon. Scroll to assemble the shoe.">
+<meta name="twitter:image" content="https://sneaker-layers.vercel.app/assets/runner.webp">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23ff4d00'/><path d='M18 22 L50 82 L82 22 L64 22 L50 52 L36 22Z' fill='white'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +24,8 @@
   --line:rgba(20,16,13,.18); --ease:cubic-bezier(.22,1,.36,1);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+section[id]{scroll-margin-top:96px}
 html,body{overflow-x:clip}
 body{font-family:"Space Grotesk",system-ui,sans-serif;background:var(--orange);color:var(--ink);-webkit-font-smoothing:antialiased}
 ::selection{background:var(--ink);color:var(--orange)}
@@ -32,6 +42,7 @@ h1,h2,h3,.display{font-family:"Archivo",sans-serif;line-height:.92;letter-spacin
 .cursor-ring{width:38px;height:38px;border:1.5px solid #fff;mix-blend-mode:difference;transition:width .25s,height .25s,background .25s}
 .cursor-ring.big{width:74px;height:74px;background:rgba(255,255,255,.14)}
 @media(hover:none){.cursor,.cursor-ring{display:none}}
+@media(hover:hover) and (pointer:fine){body,a,button,.card,.feat{cursor:none}input{cursor:text}}
 
 /* progress */
 #progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--ink);z-index:150}
@@ -51,7 +62,7 @@ header.scrolled .nav{background:rgba(255,246,238,.88);box-shadow:0 18px 40px rgb
 .cart{position:relative;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);transition:.25s}
 .cart:hover{background:var(--ink);color:#fff}
 .cart b{position:absolute;top:-5px;right:-5px;background:#fff;color:var(--ink);border:1px solid var(--line);font-size:11px;width:19px;height:19px;border-radius:50%;display:grid;place-items:center}
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;font-weight:700;padding:14px 24px;border-radius:999px;transition:transform .25s var(--ease),background .25s;will-change:transform}
+.btn{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;background:var(--ink);color:#fff;font-weight:700;padding:14px 24px;border-radius:999px;transition:transform .25s var(--ease),background .25s;will-change:transform}
 .btn:hover{background:#000}
 .btn .arr{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--ink);transition:transform .3s var(--ease)}
 .btn:hover .arr{transform:translate(3px,-3px) rotate(45deg)}
@@ -225,9 +236,36 @@ footer li{list-style:none;margin-bottom:11px;opacity:.82;font-weight:500}
 footer li a:hover{opacity:1;color:var(--orange2)}
 .foot-big{font-family:"Archivo";font-weight:900;font-size:clamp(56px,11vw,168px);line-height:.9;text-align:center;margin:64px 0 26px;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.35);transition:.5s}
 .foot-big:hover{color:var(--orange);-webkit-text-stroke-color:var(--orange)}
+.next-project{border-top:1px solid rgba(255,255,255,.15);padding:28px 0 6px;text-align:center}
+.next-project a{display:inline-flex;align-items:center;gap:12px;font-family:"Archivo";font-weight:900;font-size:clamp(22px,4vw,38px);letter-spacing:-.02em;transition:color .25s,transform .25s var(--ease)}
+.next-project a:hover{color:var(--orange2);transform:translateY(-2px)}
+.next-project small{display:block;letter-spacing:.22em;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--orange2);margin-bottom:10px}
 .foot-base{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;border-top:1px solid rgba(255,255,255,.15);padding-top:24px;font-size:14px;opacity:.85}
 .reveal{opacity:0;transform:translateY(36px)}
 .no-js .reveal{opacity:1;transform:none}
+@media(max-width:640px){
+  header{inset:10px 0 auto}
+  .nav{padding:9px 12px;gap:8px}
+  .logo{font-size:20px;gap:6px}.logo svg{width:24px;height:24px}
+  .nav-cta{gap:8px}
+  .nav .btn{padding:9px 13px;font-size:13px;gap:7px;white-space:nowrap}
+  .nav .btn .arr{width:20px;height:20px;font-size:12px}
+  .cart,.burger{width:36px;height:36px;flex:none}
+  .hero{padding-top:88px;min-height:auto}
+  .hero-grid{display:flex;flex-direction:column;gap:0}
+  .hero-grid>div:first-child{display:contents}
+  .eyebrow{order:1;font-size:10px}
+  .pill{order:2;align-self:flex-start;margin-top:10px;font-size:10px;padding:6px 11px}
+  h1{order:3;font-size:47px;margin-top:10px}
+  .hero-copy{order:4;margin-top:12px;font-size:14.5px;line-height:1.45}
+  .hero-ctas{order:5;margin-top:16px;gap:12px}
+  .hero-ctas .btn{padding:12px 18px;font-size:14px}
+  .stack-zone{order:6}
+  .stack{width:min(318px,84vw);margin-top:20px}
+  .stats{order:7;margin-top:16px;padding-top:14px}
+  .stats b{font-size:24px}
+  .buy-row{order:8;margin-top:20px;padding-bottom:36px;gap:20px}
+}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -416,7 +454,8 @@ footer li a:hover{opacity:1;color:var(--orange2)}
       <div><h4>Support</h4><ul><li><a href="#join">Size Guide</a></li><li><a href="#join">60-Day Trial</a></li><li><a href="#join">Shipping</a></li><li><a href="#join">Returns</a></li></ul></div>
     </div>
     <div class="foot-big" aria-hidden="true">VELOC</div>
-    <div class="foot-base"><span>© 2025 VELOC Running Division</span><span>Run Beyond Limits ↗</span><span>Privacy · Terms · Cookies</span></div>
+    <div class="next-project"><small>Continue the portfolio</small><a href="https://suit-tailored.vercel.app">Next Project: Suit Tailored <span aria-hidden="true">↗</span></a></div>
+    <div class="foot-base"><span>© 2025 VELOC Running Division</span><span>Crafted by Pencil Prime</span><span>Run Beyond Limits ↗</span><span>Privacy · Terms · Cookies</span></div>
   </div>
 </footer>
 
